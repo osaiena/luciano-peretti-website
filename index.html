@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luciano Peretti</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e8e8e8;
+      --muted: #888;
+      --accent: #6ee7b7;
+      --accent-dim: #1a3d32;
+      --nav-bg: rgba(15,15,15,0.8);
+      --bio-color: #c0c0c0;
+      --radius: 12px;
+      --max-w: 680px;
+    }
+
+    html.light {
+      --bg: #f9f9f7;
+      --surface: #ffffff;
+      --border: #e4e4e0;
+      --text: #111111;
+      --muted: #666;
+      --accent: #059669;
+      --accent-dim: #d1fae5;
+      --nav-bg: rgba(249,249,247,0.85);
+      --bio-color: #444;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav .logo { font-weight: 700; letter-spacing: -0.5px; color: var(--text); text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 28px; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color .2s; }
+    nav a:hover { color: var(--text); }
+
+    /* THEME TOGGLE */
+    #themeToggle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 15px;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color .2s, color .2s;
+      flex-shrink: 0;
+    }
+    #themeToggle:hover { border-color: var(--accent); color: var(--text); }
+
+    /* MAIN */
+    main { max-width: var(--max-w); margin: 0 auto; padding: 64px 24px 120px; }
+
+    /* HERO */
+    .hero { display: flex; flex-direction: column; gap: 24px; margin-bottom: 80px; }
+    .hero-top { display: flex; align-items: center; gap: 20px; }
+    .avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, #6ee7b7 0%, #3b82f6 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; flex-shrink: 0;
+      box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--border);
+    }
+    .hero h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+    .hero .handle { color: var(--muted); font-size: 14px; margin-top: 2px; }
+    .bio { color: var(--bio-color); line-height: 1.75; max-width: 520px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      background: var(--accent-dim); color: var(--accent);
+      padding: 3px 10px; border-radius: 99px; font-size: 12px;
+      border: 1px solid rgba(110,231,183,.15);
+    }
+
+    /* SECTION */
+    section { margin-bottom: 72px; }
+    h2 {
+      font-size: 13px; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* PROJECTS */
+    .projects { display: flex; flex-direction: column; gap: 12px; }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-decoration: none;
+      display: block;
+      transition: border-color .2s, transform .15s;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .project-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .project-name { font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .project-desc { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .project-arrow { color: var(--muted); font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+    .project-footer { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      font-size: 11px; color: var(--muted);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 2px 8px;
+    }
+
+    /* CONTACT */
+    form { display: flex; flex-direction: column; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+    input, textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color .2s;
+      width: 100%;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 120px; }
+    button[type="submit"] {
+      align-self: flex-start;
+      background: var(--accent);
+      color: #0a2218;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 24px;
+      cursor: pointer;
+      transition: opacity .2s, transform .15s;
+    }
+    button[type="submit"]:hover { opacity: .85; transform: translateY(-1px); }
+    .form-msg {
+      font-size: 13px; padding: 10px 14px;
+      border-radius: 8px; display: none;
+    }
+    .form-msg.success { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(110,231,183,.2); }
+
+    /* FOOTER */
+    footer {
+      text-align: center; color: var(--muted);
+      font-size: 12px; padding: 32px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 22px; }
+      main { padding-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <a class="logo" href="#">Luciano Peretti</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><button id="themeToggle" aria-label="Toggle theme">🌙</button></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-top">
+      <div class="avatar">🧑‍💻</div>
+      <div>
+        <h1>Luciano Peretti</h1>
+        <div class="handle">@lucianoperetti</div>
+      </div>
+    </div>
+    <p class="bio">
+      Software engineer focused on building clean, thoughtful products. I care about
+      developer experience, performance, and the details most people skip. Currently
+      exploring distributed systems and creative coding.
+    </p>
+    <div class="badges">
+      <span class="badge">TypeScript</span>
+      <span class="badge">Rust</span>
+      <span class="badge">Go</span>
+      <span class="badge">Open Source</span>
+      <span class="badge">Berlin, DE</span>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+
+      <a class="project-card" href="#" target="_blank" rel="noopener">
+        <div class="project-header">
+          <div>
+            <div class="project-name">Drift — Minimalist Notes</div>
+            <div class="project-desc">A local-first note-taking app with Markdown support, instant search, and zero cloud dependency.</div>
+          </div>
+          <span class="project-arrow">↗</span>
+        </div>
+        <div class="project-footer">
+          <span class="tag">TypeScript</span>
+          <span class="tag">Tauri</span>
+          <span class="tag">SQLite</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="#" target="_blank" rel="noopener">
+        <div class="project-header">
+          <div>
+            <div class="project-name">Kestrel CLI</div>
+            <div class="project-desc">A blazing-fast HTTP load tester written in Rust. Configurable, scriptable, and pipe-friendly.</div>
+          </div>
+          <span class="project-arrow">↗</span>
+        </div>
+        <div class="project-footer">
+          <span class="tag">Rust</span>
+          <span class="tag">Tokio</span>
+          <span class="tag">CLI</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="#" target="_blank" rel="noopener">
+        <div class="project-header">
+          <div>
+            <div class="project-name">Mosaic UI</div>
+            <div class="project-desc">An accessible, headless component library for React with first-class keyboard navigation.</div>
+          </div>
+          <span class="project-arrow">↗</span>
+        </div>
+        <div class="project-footer">
+          <span class="tag">React</span>
+          <span class="tag">Radix UI</span>
+          <span class="tag">CSS</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <form id="contactForm" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required />
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required />
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="What's on your mind?" required></textarea>
+      </div>
+      <div class="form-msg" id="formMsg">Message sent — I'll get back to you soon!</div>
+      <button type="submit">Send message</button>
+    </form>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2026 Luciano Peretti &mdash; Built with care
+</footer>
+
+<script>
+  const toggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+
+  // Restore saved preference
+  if (localStorage.getItem('theme') === 'light') {
+    html.classList.add('light');
+    toggle.textContent = '☀️';
+  }
+
+  toggle.addEventListener('click', () => {
+    const isLight = html.classList.toggle('light');
+    toggle.textContent = isLight ? '☀️' : '🌙';
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  });
+
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if (!name || !email || !message) return;
+
+    // Replace this with your own backend / form service endpoint
+    const msg = document.getElementById('formMsg');
+    msg.style.display = 'block';
+    msg.className = 'form-msg success';
+    this.reset();
+    setTimeout(() => { msg.style.display = 'none'; }, 5000);
+  });
+</script>
+
+</body>
+</html>
